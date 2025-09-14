@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Info } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-architecture.jpg";
 import logoIcon from "@/assets/logo-full.png";
 
 const Hero = () => {
+  const navigate = useNavigate();
   return (
     <section className="relative min-h-screen bg-gradient-hero overflow-hidden">
       {/* Background Pattern */}
@@ -34,18 +35,24 @@ const Hero = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/design">
-                  <Button variant="hero" size="lg" className="group w-full sm:w-auto">
-                    Start Designing
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-                <Link to="/about">
-                  <Button variant="architectural-outline" size="lg" className="group w-full sm:w-auto">
-                    <Info className="w-5 h-5" />
-                    More Info
-                  </Button>
-                </Link>
+                <Button 
+                  variant="hero" 
+                  size="lg" 
+                  className="group w-full sm:w-auto"
+                  onClick={() => navigate('/design')}
+                >
+                  Start Designing
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button 
+                  variant="architectural-outline" 
+                  size="lg" 
+                  className="group w-full sm:w-auto"
+                  onClick={() => navigate('/about')}
+                >
+                  <Info className="w-5 h-5" />
+                  More Info
+                </Button>
               </div>
             </div>
             
