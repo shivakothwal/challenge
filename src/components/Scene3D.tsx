@@ -251,9 +251,9 @@ const Scene3D = ({ plotLength, plotWidth, builtUpRatio, gardenRatio, poolRatio, 
           antialias: true,
           powerPreference: "high-performance"
         }}
-        frameloop="demand"
       >
         <OrbitControls 
+          makeDefault
           enablePan={true}
           enableZoom={true}
           enableRotate={true}
