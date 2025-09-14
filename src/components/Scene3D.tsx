@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, Grid, Box, Plane } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -29,6 +29,30 @@ const getThemeColors = (theme?: string) => {
     default: // modern
       return { primary: "#ffffff", secondary: "#f8f9fa", accent: "#007bff" };
   }
+};
+
+// Controls component that properly accesses camera
+const Controls = () => {
+  const { camera, gl } = useThree();
+  
+  return (
+    <OrbitControls 
+      args={[camera, gl.domElement]}
+      enablePan={true}
+      enableZoom={true}
+      enableRotate={true}
+      autoRotate={false}
+      enableDamping={false}
+      target={[0, 0, 0]}
+      minDistance={10}
+      maxDistance={30}
+      minPolarAngle={0.1}
+      maxPolarAngle={Math.PI / 2.2}
+      zoomSpeed={0.5}
+      rotateSpeed={0.5}
+      panSpeed={0.5}
+    />
+  );
 };
 
 // Modern House Model 1 - Contemporary Villa
@@ -252,22 +276,7 @@ const Scene3D = ({ plotLength, plotWidth, builtUpRatio, gardenRatio, poolRatio, 
           powerPreference: "high-performance"
         }}
       >
-        <OrbitControls 
-          makeDefault
-          enablePan={true}
-          enableZoom={true}
-          enableRotate={true}
-          autoRotate={false}
-          enableDamping={false}
-          target={[0, 0, 0]}
-          minDistance={10}
-          maxDistance={30}
-          minPolarAngle={0.1}
-          maxPolarAngle={Math.PI / 2.2}
-          zoomSpeed={0.5}
-          rotateSpeed={0.5}
-          panSpeed={0.5}
-        />
+        <Controls />
         
         {/* Lighting */}
         <ambientLight intensity={0.5} />
