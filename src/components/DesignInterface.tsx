@@ -311,13 +311,7 @@ const DesignInterface = () => {
           </div>
         </div>
 
-        {/* Theme Selector Footer - Only show after design is generated */}
-        {isDesignGenerated && (
-          <ThemeSelector 
-            selectedTheme={selectedTheme}
-            onThemeChange={setSelectedTheme}
-          />
-        )}
+        {/* Theme Selector removed as requested */}
       </div>
     </section>
   );
