@@ -34,18 +34,18 @@ const Hero = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="hero" size="lg" className="group" asChild>
-                  <Link to="/design">
+                <Link to="/design">
+                  <Button variant="hero" size="lg" className="group w-full sm:w-auto">
                     Start Designing
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </Button>
-                <Button variant="architectural-outline" size="lg" className="group" asChild>
-                  <Link to="/about">
+                  </Button>
+                </Link>
+                <Link to="/about">
+                  <Button variant="architectural-outline" size="lg" className="group w-full sm:w-auto">
                     <Info className="w-5 h-5" />
                     More Info
-                  </Link>
-                </Button>
+                  </Button>
+                </Link>
               </div>
             </div>
             
